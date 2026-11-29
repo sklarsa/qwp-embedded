@@ -12,5 +12,6 @@ jobs:
         with:
           components: clippy, rustfmt
       - run: cargo fmt --check
-      - run: cargo test
+      - run: cargo test # core only: encoder and ring
+      - run: cargo test --features sender # sender, symbols and inflight tests only build with it
       - run: cargo clippy --features sender -- -D warnings
